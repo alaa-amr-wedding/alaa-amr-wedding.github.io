@@ -160,7 +160,7 @@ if(now>=T){$('#cd').style.display='none';$('#ct').textContent=now<E?'فرحتن�
 const cal=()=>{const h=ar()?['س','ح','ن','ث','ر','خ','ج']:['Sa','Su','Mo','Tu','We','Th','Fr'];
 $('#cal').innerHTML=h.map(x=>`<span class="h">${x}</span>`).join('')+Array.from({length:31},(_,i)=>i===6?`<span class="on"><svg viewBox="0 0 24 24"><path d="M12 22C-4 11 4 1 12 7C20 1 28 11 12 22z"/></svg>${num(7)}</span>`:`<span>${num(i+1)}</span>`).join('');[...$('#cal').children].forEach((e,i)=>e.style.setProperty('--i',i))};
 const setLang=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding';cal();tick();
-const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding',dates:'20270507T143000/20270507T180000',ctz:'Africa/Cairo',location:'Sea Garden, Life Eye Resort, Old Cairo, Egypt'});const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),g=$('#gcal');if(apple){g.href='wedding-'+l+'.ics';g.removeAttribute('target')}else g.href='https://calendar.google.com/calendar/render?'+q};
+const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding',dates:'20270507T143000/20270507T180000',ctz:'Africa/Cairo',location:'Ain Al Hayat Resort (Life Eye Resort), Sea Garden Hall, Old Cairo, Egypt',details:(l==='ar'?'الموقع: ':'Location: ')+'https://maps.app.goo.gl/xg7NqBVDdeDvELaZA'});const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),g=$('#gcal');if(apple){g.href='wedding-'+l+'.ics';g.removeAttribute('target')}else g.href='https://calendar.google.com/calendar/render?'+q};
 const fromHash=()=>{const h=location.hash.slice(1);if(h==='en'||h==='ar')setLang(h)};
 setLang('ar');fromHash();addEventListener('hashchange',fromHash);setInterval(tick,1000);
 $('#lang').onclick=()=>setLang(ar()?'en':'ar');
@@ -193,10 +193,10 @@ go('#seal',[{transform:c,opacity:1},{transform:c+' scale(.9)',opacity:1,offset:.
 go('.hl',[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)',offset:.45},{opacity:0,transform:'scale(1.7)'}],{duration:1700,easing:'ease-out'});
 go('#glow',[{opacity:0},{opacity:1,offset:.4},{opacity:0}],{delay:650,duration:3700,easing:'ease-in-out'});
 const flap=(s,from,to,soft,delay,d)=>go(s,calm?[{transform:'none',opacity:1},{transform:soft,opacity:0}]:[{transform:from,opacity:1},{opacity:1,offset:.78},{transform:to,opacity:0}],{delay,duration:d,easing:'cubic-bezier(.45,.05,.45,1)'});
-flap('.T','rotateX(0deg)','rotateX(152deg)','translateY(-34%)',800,2300);
-flap('.L','rotateY(0deg)','rotateY(-118deg)','translateX(-42%)',1650,2100);flap('.R','rotateY(0deg)','rotateY(118deg)','translateX(42%)',1650,2100);
-flap('.B','rotateX(0deg)','rotateX(-125deg)','translateY(34%)',2250,1900)};
-$('#seal').onclick=()=>{if(env.classList.contains('go'))return;env.classList.add('go');B.classList.remove('shut');music(true);open();hint(6000);setTimeout(shower,430);hide=setTimeout(()=>{env.style.display='none';R.style.overflow=''},4250)};
+flap('.T','rotateX(0deg)','rotateX(152deg)','translateY(-34%)',700,1700);
+flap('.L','rotateY(0deg)','rotateY(-118deg)','translateX(-42%)',2900,1500);flap('.R','rotateY(0deg)','rotateY(118deg)','translateX(42%)',2900,1500);
+flap('.B','rotateX(0deg)','rotateX(-125deg)','translateY(34%)',1300,1700)};
+$('#seal').onclick=()=>{if(env.classList.contains('go'))return;env.classList.add('go');B.classList.remove('shut');music(true);open();hint(6000);setTimeout(shower,430);hide=setTimeout(()=>{env.style.display='none';R.style.overflow=''},4500)};
 $('#again').onclick=()=>{clearTimeout(ct);cue.classList.add('off');clearTimeout(hide);runs.forEach(a=>a.cancel());runs=[];P=[];scrollTo({top:0,behavior:'instant'});env.style.display='';env.classList.remove('go');B.classList.add('shut');R.style.overflow='hidden'};
 // sections rise in as they are reached
 const sprinkle=n=>{const W=pc.clientWidth,H=pc.clientHeight;n=Math.min(n,22-P.length);for(let i=0;i<n;i++)P.push(petal(Math.random()*W,-20-Math.random()*H*.5,0,60,5+Math.random()*5));if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}};

@@ -20,13 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:wedding-20270507@alaa-amr-wedding.github.io
-DTSTAMP:20261216T000000Z
+DTSTAMP:20261217T000000Z
 DTSTART;TZID=Africa/Cairo:20270507T143000
 DTEND;TZID=Africa/Cairo:20270507T180000
 SUMMARY:Amr & A’laa’s wedding
-LOCATION:Sea Garden Hall\, Life Eye Resort\, Old Cairo\, Egypt
-DESCRIPTION:Invitation: https://alaa-amr-wedding.github.io/en/
-URL:https://alaa-amr-wedding.github.io/
+LOCATION:Sea Garden Hall\, Ain Al Hayat Resort (Life Eye Resort)\, Old Cair
+ o\, Egypt
+GEO:30.0032475;31.2555989
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="Old Cairo, Egypt";X-APPLE-
+ RADIUS=100;X-TITLE="Ain Al Hayat Resort - Sea Garden Hall":geo:30.0032475,
+ 31.2555989
+DESCRIPTION:Location on Google Maps: https://maps.app.goo.gl/xg7NqBVDdeDvEL
+ aZA\nInvitation: https://alaa-amr-wedding.github.io/en/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Amr & A’laa’s wedding is tomorrow
