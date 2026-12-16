@@ -16,7 +16,7 @@ main{width:100%;max-width:520px;margin:auto;background:var(--ivory);overflow:cli
 h2{font:400 38px/1.25 var(--t);margin:0 0 12px;text-wrap:balance}p{margin:0 auto;max-width:21em;text-wrap:pretty}
 section{padding:64px 28px;position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 30px;margin-top:24px;border:1px solid currentColor;border-radius:99px;outline:1px solid currentColor;outline-offset:3px;color:inherit;text-decoration:none;background:none;font:inherit;cursor:pointer}
-.cals{display:flex;flex-direction:column;align-items:center}.cals .btn+.btn{margin-top:14px}button:focus-visible,.btn:focus-visible{outline:3px solid #b08a3a;outline-offset:3px}
+button:focus-visible,.btn:focus-visible{outline:3px solid #b08a3a;outline-offset:3px}
 svg{display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* envelope */
@@ -108,7 +108,7 @@ h1{margin:0;font:400 clamp(50px,15vw,70px)/1.15 var(--n);color:var(--wine)}h1 i{
 <section><h2 class="ar">يوم الفرح</h2><h2 class="en">The day</h2><p class="ar">مايو ٢٠٢٧</p><p class="en">May 2027</p>
 <div id="cal"></div>
 <div class="hrs"><div><span class="ar">من</span><span class="en">From</span><b class="ar">٢:٣٠ ظهرًا</b><b class="en">2:30 PM</b></div><div><span class="ar">إلى</span><span class="en">Until</span><b class="ar">٦:٠٠ مساءً</b><b class="en">6:00 PM</b></div></div>
-<div class="cals"><a class="btn" id="gcal" target="_blank" rel="noopener" href="#"><span class="ar">أضف الموعد لتقويم Google</span><span class="en">Add to Google Calendar</span></a><a class="btn" id="ical" href="wedding-ar.ics" download><span class="ar">أضف الموعد لتقويم iPhone</span><span class="en">Add to Apple / Outlook Calendar</span></a></div></section>
+<a class="btn" id="gcal" target="_blank" rel="noopener" href="#"><span class="ar">أضف الموعد للتقويم</span><span class="en">Add to Calendar</span></a></section>
 
 <section style="padding-top:20px"><svg class="sprig div" viewBox="0 0 150 22" aria-hidden="true"></svg><svg class="scene" viewBox="0 0 240 140" style="width:100%;max-width:340px;color:var(--wine);margin-bottom:18px" aria-hidden="true"></svg>
 <h2 class="ar">المكان</h2><h2 class="en">The venue</h2>
@@ -160,7 +160,7 @@ if(now>=T){$('#cd').style.display='none';$('#ct').textContent=now<E?'فرحتن�
 const cal=()=>{const h=ar()?['س','ح','ن','ث','ر','خ','ج']:['Sa','Su','Mo','Tu','We','Th','Fr'];
 $('#cal').innerHTML=h.map(x=>`<span class="h">${x}</span>`).join('')+Array.from({length:31},(_,i)=>i===6?`<span class="on"><svg viewBox="0 0 24 24"><path d="M12 22C-4 11 4 1 12 7C20 1 28 11 12 22z"/></svg>${num(7)}</span>`:`<span>${num(i+1)}</span>`).join('');[...$('#cal').children].forEach((e,i)=>e.style.setProperty('--i',i))};
 const setLang=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding';cal();tick();
-const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding',dates:'20270507T143000/20270507T180000',ctz:'Africa/Cairo',location:'Sea Garden, Life Eye Resort, Old Cairo, Egypt'});$('#gcal').href='https://calendar.google.com/calendar/render?'+q;$('#ical').href='wedding-'+l+'.ics'};
+const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & A’laa’s wedding',dates:'20270507T143000/20270507T180000',ctz:'Africa/Cairo',location:'Sea Garden, Life Eye Resort, Old Cairo, Egypt'});const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent),g=$('#gcal');if(apple){g.href='wedding-'+l+'.ics';g.removeAttribute('target')}else g.href='https://calendar.google.com/calendar/render?'+q};
 const fromHash=()=>{const h=location.hash.slice(1);if(h==='en'||h==='ar')setLang(h)};
 setLang('ar');fromHash();addEventListener('hashchange',fromHash);setInterval(tick,1000);
 $('#lang').onclick=()=>setLang(ar()?'en':'ar');
