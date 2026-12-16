@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amr &amp; A`laa | Wedding Invitation</title>
+<title>Amr &amp; Alaa | Wedding Invitation</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#56644b">
 <meta name="description" content="Friday, 7 May 2027 · Sea Garden Hall, Life Eye Resort">
-<meta property="og:type" content="website"><meta property="og:title" content="Amr &amp; A`laa | Wedding Invitation"><meta property="og:description" content="Friday, 7 May 2027 · Sea Garden Hall, Life Eye Resort">
+<meta property="og:type" content="website"><meta property="og:title" content="Amr &amp; Alaa | Wedding Invitation"><meta property="og:description" content="Friday, 7 May 2027 · Sea Garden Hall, Life Eye Resort">
 <meta property="og:url" content="https://alaa-amr-wedding.github.io/"><meta property="og:image" content="https://alaa-amr-wedding.github.io/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Parisienne&family=Cinzel+Decorative&family=Gilda+Display&family=EB+Garamond:wght@400;500&display=swap">
 <style>
@@ -159,8 +159,8 @@ $('#cd').innerHTML=v.map((n,i)=>`<div style="--i:${i}"><b>${num(n)}</b><span>${L
 if(now>=T){$('#cd').style.display='none';$('#ct').textContent=now<E?'فرحتنا بدأت!':'شكرًا لأنكم كنتم معنا';$('#cte').textContent=now<E?'The celebration is on!':'Thank you for being with us'}};
 const cal=()=>{const h=ar()?['س','ح','ن','ث','ر','خ','ج']:['Sa','Su','Mo','Tu','We','Th','Fr'];
 $('#cal').innerHTML=h.map(x=>`<span class="h">${x}</span>`).join('')+Array.from({length:31},(_,i)=>i===6?`<span class="on"><svg viewBox="0 0 24 24"><path d="M12 22C-4 11 4 1 12 7C20 1 28 11 12 22z"/></svg>${num(7)}</span>`:`<span>${num(i+1)}</span>`).join('');[...$('#cal').children].forEach((e,i)=>e.style.setProperty('--i',i))};
-const setLang=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'فرح عمرو وآلاء':'Amr & A`laa’s wedding';cal();tick();
-const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & A`laa’s wedding',dates:'20270507T113000Z/20270507T150000Z',location:'Sea Garden, Life Eye Resort, Old Cairo, Egypt'});$('#gcal').href='https://calendar.google.com/calendar/render?'+q};
+const setLang=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'فرح عمرو وآلاء':'Amr & Alaa’s wedding';cal();tick();
+const q=new URLSearchParams({action:'TEMPLATE',text:l==='ar'?'فرح عمرو وآلاء':'Amr & Alaa’s wedding',dates:'20270507T143000/20270507T180000',ctz:'Africa/Cairo',location:'Sea Garden, Life Eye Resort, Old Cairo, Egypt'});$('#gcal').href='https://calendar.google.com/calendar/render?'+q};
 const fromHash=()=>{const h=location.hash.slice(1);if(h==='en'||h==='ar')setLang(h)};
 setLang('ar');fromHash();addEventListener('hashchange',fromHash);setInterval(tick,1000);
 $('#lang').onclick=()=>setLang(ar()?'en':'ar');
