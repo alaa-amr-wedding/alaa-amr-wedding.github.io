@@ -25,7 +25,7 @@ svg{display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;str
 #env{position:fixed;z-index:5;top:0;bottom:0;left:50%;width:min(100%,520px);transform:translateX(-50%);overflow:hidden;perspective:1400px}
 #env .stage{transform-style:preserve-3d}#env .top{transform-style:flat;pointer-events:none}.top #seal{pointer-events:auto}#env img{will-change:transform;backface-visibility:visible}
 #env .T{transform-origin:50% 0}#env .B{transform-origin:50% 100%}#env .L{transform-origin:0 50%}#env .R{transform-origin:100% 50%}
-#glow{position:absolute;inset:0;background:radial-gradient(60% 36% at 50% 51%,#fffdf0 0,#fff6d8cc 35%,#fff6d800 72%);opacity:0}
+#env .lin{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 50%,#f6f1e8,#ece5da)}#glow{position:absolute;inset:0;background:radial-gradient(60% 36% at 50% 51%,#fffdf0 0,#fff6d8cc 35%,#fff6d800 72%);opacity:0}
 #seal{position:absolute;left:50%;top:51.8%;width:37%;aspect-ratio:1;margin:0;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;padding:0;color:#f5f2e0;font:400 33px/1 var(--n);text-shadow:0 2px 2px #2b3823cc,0 -1px 0 #ffffff66;border-radius:50%;animation:breathe 2.6s infinite ease-in-out}
 #seal .hf{position:absolute;inset:0;background:url(seal.webp) center/100% no-repeat}:root[lang=ar] #seal .hf{background-image:url(seal-ar.webp)}
 
@@ -121,7 +121,7 @@ h1{margin:0;font:400 clamp(50px,15vw,70px)/1.15 var(--n);color:var(--wine)}h1 i{
 <h1 style="color:#faf5e6;margin-top:22px;font-size:54px"><svg class="ar nm" role="img" aria-label="عمرو وآلاء"><use href="#nm"/></svg><span class="en duo" role="img" aria-label="Amr and A’laa"><s>Amr</s><svg viewBox="690 665 198 230" aria-hidden="true"><path stroke="none" d="M790 892C740 820 694 790 694 742C694 678 768 672 790 728C812 672 884 678 884 742C884 790 840 820 790 892Z"/></svg><s>A’laa</s></span></h1>
 <button class="btn" id="again"><span class="ar">افتح الدعوة من جديد</span><span class="en">Open it again</span></button></section>
 </main>
-<canvas id="pet" aria-hidden="true"></canvas><div id="env"><div class="stage"><div id="glow"></div><img class="L" src="left.webp" alt=""><img class="R" src="right.webp" alt=""><img class="B" src="bottom.webp" alt=""><img class="T" src="top.webp" alt="">
+<canvas id="pet" aria-hidden="true"></canvas><div id="env"><div class="stage"><div class="lin"></div><div id="glow"></div><img class="L" src="left.webp" alt=""><img class="R" src="right.webp" alt=""><img class="B" src="bottom.webp" alt=""><img class="T" src="top.webp" alt="">
 </div><div class="stage top"><button id="seal" aria-label="افتح الدعوة / Open the invitation"><span class="hl"></span><span class="hf" aria-hidden="true"><span class="m en"><i>A</i><i>&amp;</i><i>A</i></span></span><span class="sh"></span></button><div id="tip"><span class="ar">اضغط على الختم</span><span class="en">Tap the seal</span></div></div></div>
 <button id="cue" class="off"><span class="ar">اسحب للأسفل</span><span class="en">Scroll down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 6 7-6"/><path d="M5 13l7 6 7-6"/></svg></button><div id="bar"><button id="lang"><span class="ar">English</span><span class="en">عربي</span></button>
 <button id="snd" class="off" aria-label="الموسيقى / Music"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg></button></div>
@@ -195,7 +195,7 @@ go('#glow',[{opacity:0},{opacity:1,offset:.4},{opacity:0}],{delay:650,duration:3
 const flap=(s,from,to,soft,delay,d)=>go(s,calm?[{transform:'none',opacity:1},{transform:soft,opacity:0}]:[{transform:from,opacity:1},{opacity:1,offset:.78},{transform:to,opacity:0}],{delay,duration:d,easing:'cubic-bezier(.45,.05,.45,1)'});
 flap('.T','rotateX(0deg)','rotateX(152deg)','translateY(-34%)',700,1700);
 flap('.L','rotateY(0deg)','rotateY(-118deg)','translateX(-42%)',2900,1500);flap('.R','rotateY(0deg)','rotateY(118deg)','translateX(42%)',2900,1500);
-flap('.B','rotateX(0deg)','rotateX(-125deg)','translateY(34%)',1300,1700)};
+flap('.B','rotateX(0deg)','rotateX(-125deg)','translateY(34%)',1300,1700);go('.lin',[{opacity:1},{opacity:0}],{delay:3100,duration:1200,easing:'ease-in-out'})};
 $('#seal').onclick=()=>{if(env.classList.contains('go'))return;env.classList.add('go');B.classList.remove('shut');music(true);open();hint(6000);setTimeout(shower,430);hide=setTimeout(()=>{env.style.display='none';R.style.overflow=''},4500)};
 $('#again').onclick=()=>{clearTimeout(ct);cue.classList.add('off');clearTimeout(hide);runs.forEach(a=>a.cancel());runs=[];P=[];scrollTo({top:0,behavior:'instant'});env.style.display='';env.classList.remove('go');B.classList.add('shut');R.style.overflow='hidden'};
 // sections rise in as they are reached
